@@ -23,76 +23,66 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+Event collaboration API built with NestJS.
 
-## Project setup
+## Project Setup
 
 ```bash
-$ pnpm install
+pnpm install
 ```
 
-## Compile and run the project
+## Run Project
 
 ```bash
 # development
-$ pnpm run start
+pnpm run start:dev
 
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
+# production
+pnpm run start:prod
 ```
 
-## Run tests
+## Run Tests
 
 ```bash
 # unit tests
-$ pnpm run test
+pnpm run test
 
 # e2e tests
-$ pnpm run test:e2e
+pnpm run test:e2e
 
 # test coverage
-$ pnpm run test:cov
+pnpm run test:cov
 ```
 
-## Deployment
+## Merge Algorithm Reasoning
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Initially used pairwise overlap check, but found a bug during testing with transitive overlaps (A overlaps B, B overlaps C). This caused events to be split into multiple merge groups incorrectly. Fixed by modeling overlaps as a graph and merging by connected components, ensuring all overlapping events are merged at once.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Implementation uses Union-Find (Disjoint Set Union) to group overlapping events. See `src/modules/events/services/merge.service.ts` for details.
 
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
-```
+## API Endpoints
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### Events
 
-## Resources
+- `POST /events` - Create event
+- `GET /events/:id` - Get event by ID
+- `PATCH /events/:id` - Update event
+- `DELETE /events/:id` - Delete event
+- `POST /events/batch` - Batch create events
+- `GET /events/conflicts/:userId` - Get conflicting events for user
+- `POST /events/merge-all/:userId` - Merge all conflicting events for user
 
-Check out a few resources that may come in handy when working with NestJS:
+### Root
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+- `GET /` - Health check
 
-## Support
+## Swagger Documentation
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Access API documentation at `http://localhost:3000/docs` when the server is running.
 
-## Stay in touch
+## AI Used For
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- Generated `docker-compose.yml` to spin up Docker containers
+- Generated test users and inserted them into the database for testing
+- Updated README documentation
+- Fixed linting issues
